@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppFollowupConsent from "@/components/shared/WhatsAppFollowupConsent";
 import { useMemo, useState } from "react";
 import { Calendar, Clock, Mail, MapPin, Phone, Sparkles, User } from "lucide-react";
 import { serviceCategories } from "@/lib/data/services";
@@ -56,11 +57,12 @@ export default function BookingForm({
 
   const { submitLead, pending, error } = useLeadSubmission();
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const utm = captureUtm();
     const leadPayload = {
       event: "lead.created",
+      whatsappFollowupRequested: new FormData(e.currentTarget).has("whatsappFollowupRequested"),
       source: "website-booking",
       slug: "booking",
       clinic: form.location,
@@ -252,6 +254,7 @@ export default function BookingForm({
           </div>
         </fieldset>
 
+        <WhatsAppFollowupConsent />
         <button
           type="submit"
                     disabled={pending}

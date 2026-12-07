@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppFollowupConsent from "@/components/shared/WhatsAppFollowupConsent";
 import { useState } from "react";
 import { captureUtm } from "@/lib/utm";
 import { useLeadSubmission } from "@/lib/use-lead-submission";
@@ -15,11 +16,12 @@ export default function ContactForm() {
 
   const { submitLead, pending, error } = useLeadSubmission();
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const utm = captureUtm();
     const leadPayload = {
       event: "lead.created",
+      whatsappFollowupRequested: new FormData(e.currentTarget).has("whatsappFollowupRequested"),
       source: "website-contact",
       slug: "contact",
       name: form.name,
@@ -103,6 +105,7 @@ export default function ContactForm() {
         />
       </div>
 
+      <WhatsAppFollowupConsent />
       <button
         type="submit"
                     disabled={pending}

@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppFollowupConsent from "@/components/shared/WhatsAppFollowupConsent";
 import { useEffect, useState } from "react";
 import { CalendarCheck, Mail, Phone, User } from "lucide-react";
 import type { LandingPage } from "@/lib/data/landing-pages";
@@ -54,7 +55,7 @@ export default function LandingLeadForm({
 
   const { submitLead, pending, error } = useLeadSubmission();
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Attribution: UTMs/gclid from the ad URL (or this session's first touch)
     // ride along so the CRM can tie the lead back to its campaign. The
@@ -62,6 +63,7 @@ export default function LandingLeadForm({
     const utm = captureUtm();
     const leadPayload = {
       event: "lead.created",
+      whatsappFollowupRequested: new FormData(e.currentTarget).has("whatsappFollowupRequested"),
       source: `lp-${page.slug}`,
       slug: page.slug,
       pageName: page.name,
@@ -197,6 +199,7 @@ export default function LandingLeadForm({
           </div>
 
           {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
+          <WhatsAppFollowupConsent />
           <button
             type="submit"
                     disabled={pending}

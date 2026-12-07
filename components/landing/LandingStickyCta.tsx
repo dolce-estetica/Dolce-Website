@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppFollowupConsent from "@/components/shared/WhatsAppFollowupConsent";
 import { useEffect, useId, useState } from "react";
 import { CalendarCheck, X } from "lucide-react";
 import { landingLocations } from "@/lib/data/landing-locations";
@@ -91,11 +92,12 @@ export default function LandingStickyCta({
 
   const { submitLead, pending, error } = useLeadSubmission();
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const utm = captureUtm();
     const leadPayload = {
       event: "lead.created",
+      whatsappFollowupRequested: new FormData(e.currentTarget).has("whatsappFollowupRequested"),
       source: `lp-${slug ?? "page"}-sticky-bar`,
       slug: slug ?? "page",
       clinic: form.clinic,
@@ -260,6 +262,7 @@ export default function LandingStickyCta({
                 </div>
 
                 <div className="mt-4 flex justify-center">
+                  <WhatsAppFollowupConsent />
                   <button
                     type="submit"
                     disabled={pending}

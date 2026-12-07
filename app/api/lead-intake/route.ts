@@ -52,6 +52,7 @@ export async function POST(request: NextRequest) {
     adTreatment: text(body.service, 160),
     initialMessage: [text(body.service, 200) || "Consultation request", clinic, text(body.message, 800), slot && `Preferred slot: ${slot}`].filter(Boolean).join(" | "),
     externalReference: `website:${submissionId}`,
+    whatsappFollowupRequested: body.whatsappFollowupRequested === true ? true : undefined,
   };
   try {
     const response = await fetch(intakeUrl, {
