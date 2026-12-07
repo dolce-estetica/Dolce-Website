@@ -123,3 +123,5 @@ the noscript iframe as the first authored body child. The old container is
 replaced, not loaded alongside it. Local development suppresses production GTM.
 Publishing tags and confirming Analytics/Ads delivery are separate from installing
 the container.
+
+Website enquiry, booking and paid landing-page forms capture an optional WhatsApp follow-up checkbox. The server forwards an explicitly checked choice as `whatsappFollowupRequested: true` to Dolce CRM.

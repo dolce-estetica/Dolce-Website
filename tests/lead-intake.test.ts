@@ -42,6 +42,20 @@ describe("website lead acceptance boundary", () => {
     expect(page.headers.get("x-middleware-request-x-dolce-lead-event")).toBe(input.submissionId);
     expect(page.cookies.get(RECEIPT_COOKIE)?.value).toBe("");
   });
+  test("only an affirmative WhatsApp checkbox is forwarded to the CRM", async () => {
+    process.env.CRM_LEAD_INTAKE_API_KEY = "local-test-key";
+    const forwarded: Record<string, unknown>[] = [];
+    globalThis.fetch = (async (_url: unknown, init: RequestInit) => {
+      forwarded.push(JSON.parse(String(init.body)));
+      return Response.json({ success: true, lead: { id: "crm-test-lead" } });
+    }) as unknown as typeof fetch;
+    for (const value of [true, false, "true", undefined]) {
+      const response = await POST(request({ ...input, whatsappFollowupRequested: value }));
+      expect(response.status).toBe(200);
+    }
+    expect(forwarded.map((payload) => payload.whatsappFollowupRequested))
+      .toEqual([true, undefined, undefined, undefined]);
+  });
   test("untagged desktop and sticky landing forms preserve page identity without inventing a marketing source", async () => {
     process.env.CRM_LEAD_INTAKE_API_KEY = "local-test-key";
     const forwarded: Record<string, unknown>[] = [];
